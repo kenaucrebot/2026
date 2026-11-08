@@ -56,7 +56,7 @@ hub = PrimeHub()
 
 sensor = ColorSensor(Port.E)
 # Only report colors we use. This reduces wrong readings.
-sensor.detectable_colors([Color.RED, Color.WHITE, Color.BLUE, Color.NONE])
+sensor.detectable_colors([Color.RED, Color.WHITE, Color.BLUE, Color.GREEN, Color.NONE])
 
 left_drive = Motor(Port.A, Direction.COUNTERCLOCKWISE)
 right_drive = Motor(Port.B, Direction.CLOCKWISE)
