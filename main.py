@@ -1,8 +1,5 @@
 # =============================================================================
 #  FIRST LEGO League — Mission Run Selector
-#  Author: Coach Mark Smith-Guerrero
-# =============================================================================
-#  FIRST LEGO League — Mission Run Selector
 #  Author: Coach Mark Smith-Guerrero, Kendall Painley, Ken Aucremanne
 #
 #  HOW TO START A RUN
