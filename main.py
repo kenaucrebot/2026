@@ -281,7 +281,7 @@ RUN_TABLE = [
     (Color.RED,    1,      left_run1,    right_run1),
     (Color.WHITE,  2,      left_run2,    right_run2),
     (Color.BLUE,   3,      left_run3,    right_run3),
-    (Color,GREEN,  4,      left_run4,    right_run4),
+    (Color.GREEN,  4,      left_run4,    right_run4),
 ]
 
 
