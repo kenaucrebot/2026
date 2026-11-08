@@ -1,0 +1,13 @@
+# PyCharm / JetBrains IDE settings (personal, don't share)
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+
+# macOS
+.DS_Store
