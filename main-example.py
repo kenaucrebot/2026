@@ -1,3 +1,7 @@
+# This main-example.py needs to be edited with the actual mission functions. Each mission function is held within `mission_files/`
+# and is an independent python program that can run on its own. Verify each mission works, verify how missions interact with eachother,
+# and then add the finished mission functions into their respective spots. It is also important to include the mission-specific variables.
+# Once missions are included, edit the run functions to account for what missions each run does. 
 # =============================================================================
 #  FIRST LEGO League — Mission Run Selector
 #  Author: Coach Mark Smith-Guerrero, Kendall Painley, Ken Aucremanne
