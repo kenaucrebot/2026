@@ -25,14 +25,10 @@ def tester():
     hub.speaker.beep()
 
 
-drive_base.straight(250)
+drive_base.straight(275)
 drive_base.turn(25)
 left_attachment.run_angle(speed=400, rotation_angle=440)
 drive_base.straight(85)
 drive_base.turn(55)
 drive_base.straight(-150)
 left_attachment.run_angle(speed=400, rotation_angle=-400)
-
-
-
-
