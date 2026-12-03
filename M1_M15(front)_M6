@@ -1,3 +1,10 @@
+    # Mission:        ____M1_M15(front)_M6_______
+    # Start position: ____Left Side home base__________
+    # Attachment:     ___Main Forklift__________
+    # Points:         _20+10+40 = 70_
+
+
+
 from pybricks.hubs import PrimeHub
 from pybricks.iodevices import XboxController
 from pybricks.parameters import Button, Direction, Port, Stop, Icon, Side, Color
