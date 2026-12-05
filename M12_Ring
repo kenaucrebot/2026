@@ -21,6 +21,14 @@ drive_base.use_gyro(True)
 left_attachment = Motor(Port.C, Direction.CLOCKWISE)
 right_attachment = Motor(Port.D, Direction.CLOCKWISE)
 
+def reset_drive_settings():
+    drive_base.settings(straight_speed=150, straight_acceleration=563, turn_rate=125, turn_acceleration=565)
+
+def set_drive_speed(ds=150):
+    drive_base.settings(straight_speed=ds)
+
+reset_drive_settings()
+
 # define functions...
 def tester():
     hub.speaker.beep()
@@ -30,15 +38,16 @@ def tester():
     drive_base.straight(-50)
     hub.speaker.beep()
 
-
+set_drive_speed(250)
 drive_base.straight(275)
 drive_base.turn(25)
-left_attachment.run_angle(speed=400, rotation_angle=440)
+left_attachment.run_angle(speed=400, rotation_angle=435)
 drive_base.straight(85)
 drive_base.turn(55)
 drive_base.straight(-150)
 left_attachment.run_angle(speed=200, rotation_angle=-400)
 drive_base.turn(45)
+set_drive_speed(450)
 drive_base.straight(250)
 drive_base.turn(50)
 drive_base.straight(90)
