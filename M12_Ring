@@ -1,8 +1,7 @@
-    # Mission:        _____M7_M11_______________
-    # Start position: _____Right side home base______
-    # Attachment:     ____Double hooks (facing down) attached on left side of main Forklift 
-    # Points:         _20+20 = 40pts__
-
+    # Mission:        __MS12_Ring__________________
+    # Start position: __Right Side home base_______
+    # Attachment:     __Long Stick w/ yellow claw (facing upward) attached to right side of Main Forklift__
+    # Points:         _10_
 
 
 from pybricks.hubs import PrimeHub
@@ -32,18 +31,14 @@ def tester():
     hub.speaker.beep()
 
 
-# main code...
-left_attachment.run_angle(speed=400, rotation_angle=360)
-drive_base.straight(575)
-left_attachment.run_angle(speed=400, rotation_angle=-150)
-drive_base.straight(-75)
-drive_base.straight(75)
-drive_base.straight(-275)
-left_attachment.run_angle(speed=400, rotation_angle=490) 
-drive_base.turn(-50)
-drive_base.straight(100)
-left_attachment.run_angle(speed=400, rotation_angle=-200)
-drive_base.straight(-300)
-left_attachment.run_angle(speed=400, rotation_angle=-360)
-drive_base.turn(45)
+drive_base.straight(275)
+drive_base.turn(25)
+left_attachment.run_angle(speed=400, rotation_angle=440)
+drive_base.straight(85)
+drive_base.turn(55)
 drive_base.straight(-150)
+left_attachment.run_angle(speed=200, rotation_angle=-400)
+drive_base.turn(45)
+drive_base.straight(250)
+drive_base.turn(50)
+drive_base.straight(90)
