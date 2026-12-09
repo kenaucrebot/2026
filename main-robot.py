@@ -90,19 +90,37 @@ def m01():  # Drone Survey
 
 
 def m02():  # Exploding Seeds
+    def reset_drive_setting():
+        drive_base.settings(straight_speed=250, straight_acceleration=563, turn_rate=125, turn_acceleration=565)
+
+    def set_drive_speed(ds=250):
+        drive_base.settings(straight_speed=ds)
+
+    # actual mission
     drive_base = DriveBase(left_drive, right_drive, wheel_diameter=63, axle_track=125)  # was 56, 129
-    drive_base.turn(55)
-    drive_base.straight(550)
+    drive_base.turn (54) #drive_base.turn(55)
+    set_drive_speed(450)
+    drive_base.straight(555) #drive_base.straight(550)
     right_attachment.run_angle(800, -230)
     drive_base.straight(-26)
     right_attachment.run_angle(400, -172)
-    drive_base.straight(-150)
+    set_drive_speed(450)
+    drive_base.straight(-500) #drive_base.straight(-150)
 
 
 def m03():  # Flip the Rock
+    def reset_drive_setting():
+        drive_base.settings(straight_speed=250, straight_acceleration=563, turn_rate=125, turn_acceleration=565)
+
+    def set_drive_speed(ds=250):
+        drive_base.settings(straight_speed=ds)
+
+    # actual mission
     drive_base = DriveBase(left_drive, right_drive, wheel_diameter=63, axle_track=125)  # was 56, 129
-    right_attachment.run_angle(800, -90)  # original angle was -70
+    right_attachment.run_angle(speed=800, rotation_angle=-70) #right_attachment.run_angle(800, -90)
+    set_drive_speed(250)
     drive_base.straight(355)
+    set_drive_speed(450)
     drive_base.straight(-355)
 
 
