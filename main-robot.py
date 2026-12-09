@@ -100,9 +100,9 @@ def m03():  # Flip the Rock
     drive_base.straight(-355)
 
 
-def m04():  # Lucky Leaves
-    drive_base = DriveBase(left_drive, right_drive, wheel_diameter=63, axle_track=125)  # was 56, 129
-    pass  # TODO: add this mission's moves here
+#def m04():  # Lucky Leaves
+    #drive_base = DriveBase(left_drive, right_drive, wheel_diameter=63, axle_track=125)  # was 56, 129
+    #pass  # TODO: add this mission's moves here
 
 
 def m05():  # Reaching Roots
@@ -137,9 +137,49 @@ def m07():  # Humongous Fungus (teammates' mission)
     drive_base.straight(-275)
 
 
-def m08():  # Tangled
-    pass  # TODO: add this mission's moves here
+def m08_m04_m12cane():  # Tangled
+    drive_base = DriveBase(left_drive, right_drive, wheel_diameter=56, axle_track=129)
+    
+    def reset_drive_setting():
+        drive_base.settings(straight_speed=200, straight_acceleration=563, turn_rate=125, turn_acceleration=565)
 
+    def set_drive_speed(ds=250):
+        drive_base.settings(straight_speed=ds)
+
+    hub.speaker.beep()
+    set_drive_speed(400)
+    drive_base.straight(760)
+    drive_base.turn (90) 
+    set_drive_speed(300)
+    drive_base.straight(150)
+    right_attachment.run_angle(speed=2000, rotation_angle=100)
+    right_attachment.run_angle(speed=1000, rotation_angle=-90)
+    set_drive_speed(300)
+    drive_base.straight(-80)
+    drive_base.turn (90) 
+    drive_base.straight (30)
+    drive_base.turn (90) 
+    set_drive_speed(500)
+    drive_base.straight(960)
+    drive_base.turn (-20) 
+    drive_base.straight(140)
+    drive_base.turn (106) 
+    right_attachment.run_angle(speed=1000, rotation_angle=55)
+    drive_base.straight(80)
+    right_attachment.run_angle(speed=2000, rotation_angle=120)
+    drive_base.straight(-20)
+    right_attachment.run_angle(speed=2000, rotation_angle=-110)
+    drive_base.straight(-140)
+    drive_base.turn (-90) 
+    drive_base.straight(340)
+    drive_base.turn (66)
+    set_drive_speed(200) 
+    drive_base.straight(235)
+    right_attachment.run_angle(speed=2000, rotation_angle=100)
+    drive_base.straight(-100)
+    drive_base.turn (40)
+    set_drive_speed(500)
+    drive_base.straight(-660)
 
 def m09():  # Research Platform
     drive_base = DriveBase(left_drive, right_drive, wheel_diameter=63, axle_track=125)  # was 56, 129
@@ -179,9 +219,9 @@ def m12_front():  # Forest Elder, RING version (teammates' mission)
     drive_base.straight(90)
 
 
-def m12_back():
-    drive_base = DriveBase(left_drive, right_drive, wheel_diameter=63, axle_track=125)  # was 56, 129
-    pass  # TODO: add this mission's moves here
+#def m12_back():
+    #drive_base = DriveBase(left_drive, right_drive, wheel_diameter=63, axle_track=125)  # was 56, 129
+    #pass
 
 
 def m13():  # Keystone Species
