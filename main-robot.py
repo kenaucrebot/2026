@@ -102,11 +102,11 @@ def m03():  # Flip the Rock
 
 #def m04():  # Lucky Leaves
     #drive_base = DriveBase(left_drive, right_drive, wheel_diameter=63, axle_track=125)  # was 56, 129
-    #pass  # TODO: add this mission's moves here
+    #pass
 
 
 def m05():  # Reaching Roots
-    pass  # TODO: add this mission's moves here
+    #pass
 
 
 def m06():  # Leafcutter Frenzy (teammates' mission)
@@ -136,8 +136,42 @@ def m07():  # Humongous Fungus (teammates' mission)
     drive_base.straight(75)
     drive_base.straight(-275)
 
+def m07_m11_m12():
+    drive_base = DriveBase(left_drive, right_drive, wheel_diameter=56, axle_track=129)
+    
+    def reset_drive_settings():
+        drive_base.settings(straight_speed=150, straight_acceleration=563, turn_rate=125, turn_acceleration=565)
+    def set_drive_speed(ds=150):
+        drive_base.settings(straight_speed=ds)
+    reset_drive_settings()
 
-def m08_m04_m12cane():  # Tangled
+    # actual missions
+    left_attachment.run_angle(speed=400, rotation_angle=370)
+    set_drive_speed(300)
+    drive_base.straight(750)
+    left_attachment.run_angle(speed=400, rotation_angle=-160)
+    drive_base.straight(-60)
+    drive_base.straight(65)
+    drive_base.straight(-357)
+    left_attachment.run_angle(speed=400, rotation_angle=500)
+    drive_base.turn(-50)
+    drive_base.straight(100)
+    left_attachment.run_angle(speed=400, rotation_angle=-200)
+    set_drive_speed(450)
+    drive_base.straight(-160)
+    drive_base.turn(86)
+    left_attachment.run_angle(speed=400, rotation_angle=-100)
+    drive_base.straight(160)
+    drive_base.turn(50)
+    drive_base.straight(-130)
+    left_attachment.run_angle(speed=400, rotation_angle=-300)
+    drive_base.straight(-30)
+    drive_base.turn(70)
+    set_drive_speed(500)
+    drive_base.straight(350)
+
+
+def m08_m04_m12cane():
     drive_base = DriveBase(left_drive, right_drive, wheel_diameter=56, axle_track=129)
     
     def reset_drive_setting():
@@ -272,28 +306,28 @@ def m15_back():  # Biocentric Architecture, BACK SIDE (teammates')
 #  RUNS - these can be changed around as needed
 # =============================================================================
 
-def run_1():  # LEFT base: Drone, then Building (front), then Leafcutters
+def run_1():
     m01()
     m15_front()
     m06()
 
 
-def run_2():  # RIGHT base: Building, from the back side
+def run_2():
     m15_back()
 
 
-def run_3():  # RIGHT base: Fungus, then Window to the Past
-    m07()
-    m11()
+def run_3():
+    m07_m11_m12()
+    #m07()
+    #m11()
 
 
-def run_4():  # RIGHT base: Keystone Species
+def run_4():
     m13()
 
 
-def run_5():  # RIGHT base: Forest Elder (ring)
-    m12_front()
-
+def run_5():
+    m08_m04_m12cane()
 
 
 RUNS = [run_1, run_2, run_3, run_4, run_5]
