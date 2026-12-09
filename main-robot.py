@@ -112,7 +112,7 @@ def m03():  # Flip the Rock
 
 
 def m05():  # Reaching Roots
-    #pass
+    pass
 
 
 def m06():  # Leafcutter Frenzy (teammates' mission)
@@ -222,12 +222,11 @@ def m08_m04_m12cane():
     drive_base.straight(-660)
 
 def m09():  # Research Platform
-    drive_base = DriveBase(left_drive, right_drive, wheel_diameter=63, axle_track=125)  # was 56, 129
-    pass  # TODO: add this mission's moves here
+    pass
 
 
 def m10():  # Fragile Microhabitats
-    pass  # TODO: add this mission's moves here
+    pass
 
 
 def m11():  # Window to the Past (teammates' mission)
@@ -260,7 +259,6 @@ def m12_front():  # Forest Elder, RING version (teammates' mission)
 
 
 #def m12_back():
-    #drive_base = DriveBase(left_drive, right_drive, wheel_diameter=63, axle_track=125)  # was 56, 129
     #pass
 
 
@@ -276,7 +274,7 @@ def m13():  # Keystone Species
 
 
 def m14():  # Seeds of Renewal
-    pass  # TODO: add this mission's moves here
+    pass
 
 
 def m15_front():  # Biocentric Architecture (teammates' mission)
