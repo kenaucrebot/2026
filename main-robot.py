@@ -106,9 +106,8 @@ def m03():  # Flip the Rock
     drive_base.straight(-355)
 
 
-#def m04():  # Lucky Leaves
-    #drive_base = DriveBase(left_drive, right_drive, wheel_diameter=63, axle_track=125)  # was 56, 129
-    #pass
+def m04():  # Lucky Leaves
+    pass
 
 
 def m05():  # Reaching Roots
@@ -256,10 +255,6 @@ def m12_front():  # Forest Elder, RING version (teammates' mission)
     drive_base.straight(250)
     drive_base.turn(50)
     drive_base.straight(90)
-
-
-#def m12_back():
-    #pass
 
 
 def m13():  # Keystone Species
