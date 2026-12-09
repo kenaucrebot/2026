@@ -307,30 +307,30 @@ def m15_back():  # Biocentric Architecture, BACK SIDE (teammates')
 # =============================================================================
 
 def run_1():
+    m03()
+    m02()
+
+def run_2():
     m01()
     m15_front()
     m06()
 
-
-def run_2():
+def run_3():
     m15_back()
 
-
-def run_3():
+def run_4():
     m07_m11_m12()
     #m07()
     #m11()
 
-
-def run_4():
+def run_5():
     m13()
 
-
-def run_5():
+def run_6():
     m08_m04_m12cane()
 
 
-RUNS = [run_1, run_2, run_3, run_4, run_5]
+RUNS = [run_1, run_2, run_3, run_4, run_5, run_6]
 
 
 # =============================================================================
