@@ -13,18 +13,24 @@
 #   +-----+-------------+---------------------------------------------+--------------------+
 #   | Run | Start spot  | Missions                                    | Ends               |
 #   +-----+-------------+---------------------------------------------+--------------------+
-#   |  1  | LEFT base   | M01 Drone Survey                            | Right side of the  |
+#   |   1 | LEFT base   | M03 Flip the Rock                           | LEFT side          |
+#   |     |             | M02 Exploding Seeds                         |                    |
+#   +-----+-------------+---------------------------------------------+--------------------+
+#   |   2 | LEFT base   | M01 Drone Survey                            | Right side of the  |
 #   |     |             | M15 Biocentric Architecture (front)         | field              |
 #   |     |             | M06 Leafcutter Frenzy                       |                    |
 #   +-----+-------------+---------------------------------------------+--------------------+
-#   |  2  | RIGHT base  | M15 Biocentric Architecture (back side)     | Back near base     |
+#   |   3 | RIGHT base  | M15 Biocentric Architecture (back side)     | Back near base     |
 #   +-----+-------------+---------------------------------------------+--------------------+
-#   |  3  | RIGHT base  | M07 Humongous Fungus                        | Near the RIGHT     |
-#   |     |             | M11 Window to the Past                      | base               |
+#   |   4 | RIGHT base  | M07 Humongous Fungus                        | ?                  |
+#   |     |             | M11 Window to the Past                      |                    |
+#   |     |             | M12 Forest Elder                            |                    |
 #   +-----+-------------+---------------------------------------------+--------------------+
-#   |  4  | RIGHT base  | M13 Keystone Species                        | RIGHT base         |
+#   |   5 | RIGHT base  | M13 Keystone Species                        | RIGHT base         |
 #   +-----+-------------+---------------------------------------------+--------------------+
-#   |  5  | RIGHT base  | M12 Forest Elder (ring / front)             | On the field       |
+#   |   6 | ?           | M08 Tangled                                 | ?                  |
+#   |     |             | M04 Lucky Leaves                            |                    |
+#   |     |             | M12 Forest Elder (cane)                     |                    |
 #   +-----+-------------+---------------------------------------------+--------------------+
 #
 # =============================================================================
