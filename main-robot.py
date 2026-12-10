@@ -98,6 +98,8 @@ def m02():  # Exploding Seeds
 
     # actual mission
     drive_base = DriveBase(left_drive, right_drive, wheel_diameter=63, axle_track=125)  # was 56, 129
+    drive_base.use_gyro(True)
+    
     drive_base.turn (54) #drive_base.turn(55)
     set_drive_speed(450)
     drive_base.straight(555) #drive_base.straight(550)
@@ -117,6 +119,8 @@ def m03():  # Flip the Rock
 
     # actual mission
     drive_base = DriveBase(left_drive, right_drive, wheel_diameter=63, axle_track=125)  # was 56, 129
+    drive_base.use_gyro(True)
+    
     right_attachment.run_angle(speed=800, rotation_angle=-70) #right_attachment.run_angle(800, -90)
     set_drive_speed(250)
     drive_base.straight(355)
@@ -161,11 +165,13 @@ def m07():  # Humongous Fungus (teammates' mission)
 
 def m07_m11_m12():
     drive_base = DriveBase(left_drive, right_drive, wheel_diameter=56, axle_track=129)
+    drive_base.use_gyro(True)
     
     def reset_drive_settings():
         drive_base.settings(straight_speed=150, straight_acceleration=563, turn_rate=125, turn_acceleration=565)
     def set_drive_speed(ds=150):
         drive_base.settings(straight_speed=ds)
+        
     reset_drive_settings()
 
     # actual missions
@@ -196,6 +202,7 @@ def m07_m11_m12():
 
 def m08_m04_m12cane():
     drive_base = DriveBase(left_drive, right_drive, wheel_diameter=56, axle_track=129)
+    drive_base.use_gyro(True)
     
     def reset_drive_setting():
         drive_base.settings(straight_speed=200, straight_acceleration=563, turn_rate=125, turn_acceleration=565)
