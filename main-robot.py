@@ -86,6 +86,8 @@ def happy_ending():
 
 def m01():  # Drone Survey
     # Starts: LEFT base.   Ends: out on the bottom row (M15 starts here).
+    reset_drive_settings()
+    set_drive_speed(250)
     drive_base.straight(700)
 
 
@@ -139,6 +141,8 @@ def m05():  # Reaching Roots
 def m06():  # Leafcutter Frenzy (teammates' mission)
     # Starts: where M15 ends.   Ends: right side of the field.
     # NEW (Dec 2026): from M1_M15(front)_M6.txt.
+    reset_drive_settings()
+    set_drive_speed(250)
     drive_base.turn(-45)
     drive_base.straight(220)
     drive_base.turn(45)
@@ -156,6 +160,8 @@ def m06():  # Leafcutter Frenzy (teammates' mission)
 def m07():  # Humongous Fungus (teammates' mission)
     # Starts: RIGHT base.   Ends: 300 mm out from base (M11 starts here).
     # NEW (Dec 2026): from M7_M11.txt.
+    reset_drive_settings()
+    set_drive_speed(250)
     left_attachment.run_angle(400, 360)
     drive_base.straight(575)
     left_attachment.run_angle(400, -150)
@@ -300,6 +306,8 @@ def m14():  # Seeds of Renewal
 def m15_front():  # Biocentric Architecture (teammates' mission)
     # Starts: where M01 ends.   Ends: near the building (M06 starts here).
     # NEW (Dec 2026): from M1_M15(front)_M6.txt.
+    reset_drive_settings()
+    set_drive_speed(250)
     drive_base.straight(-180)
     drive_base.turn(-90)
     drive_base.straight(430)
@@ -313,17 +321,20 @@ def m15_front():  # Biocentric Architecture (teammates' mission)
 def m15_back():  # Biocentric Architecture, BACK SIDE (teammates')
     # NEW (Dec 2026): from "M15_backside 2.txt".
     # Starts: the RIGHT base.   Ends: back near base.
-    drive_base.turn(-47)
-    left_attachment.run_angle(400, 350)
-    drive_base.straight(465)
-    drive_base.turn(-45)
-    drive_base.straight(70)
-    left_attachment.run_angle(400, 750)
-    drive_base.straight(-20)
-    drive_base.turn(25)
-    drive_base.straight(5)
-    left_attachment.run_angle(1600, -1000)
-    drive_base.straight(-550)
+
+drive_base.turn(-47)
+left_attachment.run_angle(speed=400, rotation_angle=350)
+set_drive_speed(250)
+drive_base.straight(465)
+drive_base.turn(-45)
+drive_base.straight(70)
+left_attachment.run_angle(speed=400, rotation_angle=750)
+drive_base.straight(-20)
+drive_base.turn(25)
+drive_base.straight(5)
+left_attachment.run_angle(speed=1600, rotation_angle=-1000)
+set_drive_speed(450)
+drive_base.straight(-550)
 
 
 # =============================================================================
