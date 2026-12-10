@@ -99,17 +99,17 @@ def m02():  # Exploding Seeds
         drive_base.settings(straight_speed=ds)
 
     # actual mission
-    drive_base = DriveBase(left_drive, right_drive, wheel_diameter=63, axle_track=125)  # was 56, 129
+    drive_base = DriveBase(left_drive, right_drive, wheel_diameter=56, axle_track=129)
     drive_base.use_gyro(True)
     
-    drive_base.turn (54) #drive_base.turn(55)
+    drive_base.turn (54)
     set_drive_speed(450)
-    drive_base.straight(555) #drive_base.straight(550)
-    right_attachment.run_angle(800, -230)
+    drive_base.straight(555) 
+    right_attachment.run_angle(speed=800, rotation_angle=-230)
     drive_base.straight(-26)
-    right_attachment.run_angle(400, -172)
+    right_attachment.run_angle(speed=400, rotation_angle=-172)
     set_drive_speed(450)
-    drive_base.straight(-500) #drive_base.straight(-150)
+    drive_base.straight(-500)
 
 
 def m03():  # Flip the Rock
@@ -120,10 +120,11 @@ def m03():  # Flip the Rock
         drive_base.settings(straight_speed=ds)
 
     # actual mission
-    drive_base = DriveBase(left_drive, right_drive, wheel_diameter=63, axle_track=125)  # was 56, 129
+    drive_base = DriveBase(left_drive, right_drive, wheel_diameter=56, axle_track=129)  # was 63, 125
     drive_base.use_gyro(True)
     
-    right_attachment.run_angle(speed=800, rotation_angle=-70) #right_attachment.run_angle(800, -90)
+    hub.speaker.beep()
+    right_attachment.run_angle(speed=800, rotation_angle=-70)
     set_drive_speed(250)
     drive_base.straight(355)
     set_drive_speed(450)
@@ -181,14 +182,15 @@ def m07_m11_m12():
     reset_drive_settings()
 
     # actual missions
-    left_attachment.run_angle(speed=400, rotation_angle=370)
-    set_drive_speed(300)
+    left_attachment.run_angle(speed=800, rotation_angle=370)
+    set_drive_speed(400)
     drive_base.straight(750)
-    left_attachment.run_angle(speed=400, rotation_angle=-160)
+    left_attachment.run_angle(speed=400, rotation_angle=-150)
     drive_base.straight(-60)
     drive_base.straight(65)
+    left_attachment.run_angle(speed=800, rotation_angle=150)
     drive_base.straight(-357)
-    left_attachment.run_angle(speed=400, rotation_angle=500)
+    left_attachment.run_angle(speed=400, rotation_angle=360)
     drive_base.turn(-50)
     drive_base.straight(100)
     left_attachment.run_angle(speed=400, rotation_angle=-200)
@@ -202,7 +204,7 @@ def m07_m11_m12():
     left_attachment.run_angle(speed=400, rotation_angle=-300)
     drive_base.straight(-30)
     drive_base.turn(70)
-    set_drive_speed(500)
+    set_drive_speed(550)
     drive_base.straight(350)
 
 
@@ -216,24 +218,21 @@ def m08_m04_m12cane():
     def set_drive_speed(ds=250):
         drive_base.settings(straight_speed=ds)
 
-    hub.speaker.beep()
     set_drive_speed(400)
-    drive_base.straight(760)
+    drive_base.straight(750)
     drive_base.turn (90) 
     set_drive_speed(300)
     drive_base.straight(150)
     right_attachment.run_angle(speed=2000, rotation_angle=100)
     right_attachment.run_angle(speed=1000, rotation_angle=-90)
     set_drive_speed(300)
-    drive_base.straight(-80)
-    drive_base.turn (90) 
-    drive_base.straight (30)
-    drive_base.turn (90) 
+    drive_base.straight(-70)
+    drive_base.turn (180) 
     set_drive_speed(500)
-    drive_base.straight(960)
-    drive_base.turn (-20) 
-    drive_base.straight(140)
-    drive_base.turn (106) 
+    drive_base.straight(970)
+    drive_base.turn (-25) 
+    drive_base.straight(160)
+    drive_base.turn (112) 
     right_attachment.run_angle(speed=1000, rotation_angle=55)
     drive_base.straight(80)
     right_attachment.run_angle(speed=2000, rotation_angle=120)
@@ -241,13 +240,13 @@ def m08_m04_m12cane():
     right_attachment.run_angle(speed=2000, rotation_angle=-110)
     drive_base.straight(-140)
     drive_base.turn (-90) 
-    drive_base.straight(340)
+    drive_base.straight(350)
     drive_base.turn (66)
     set_drive_speed(200) 
     drive_base.straight(235)
     right_attachment.run_angle(speed=2000, rotation_angle=100)
     drive_base.straight(-100)
-    drive_base.turn (40)
+    drive_base.turn (30)
     set_drive_speed(500)
     drive_base.straight(-660)
 
