@@ -1,5 +1,6 @@
 # =============================================================================
 #   BIOGLOW ROBOT PROGRAM  --  FIRST LEGO League
+#   *** MAIN ROBOT ONLY ***  (for the Super robot, use main-robot-changeable.py)
 #
 #   HOW TO DRIVE THE ROBOT
 #     1. Press the middle button to start the program (beep, then the number 1).
@@ -24,14 +25,32 @@
 #   +-----+-------------+---------------------------------------------+--------------------+
 #   |   4 | RIGHT base  | M07 Humongous Fungus                        | ?                  |
 #   |     |             | M11 Window to the Past                      |                    |
-#   |     |             | M12 Forest Elder                            |                    |
+#   |     |             | M12 Forest Elder (ring)                     |                    |
 #   +-----+-------------+---------------------------------------------+--------------------+
 #   |   5 | RIGHT base  | M13 Keystone Species                        | RIGHT base         |
 #   +-----+-------------+---------------------------------------------+--------------------+
-#   |   6 | ?           | M08 Tangled                                 | ?                  |
+#   |   6 | RIGHT base  | M08 Tangled                                 | ?                  |
 #   |     |             | M04 Lucky Leaves                            |                    |
 #   |     |             | M12 Forest Elder (cane)                     |                    |
 #   +-----+-------------+---------------------------------------------+--------------------+
+#
+#   WHICH ARM EACH RUN USES  (main robot: LEFT arm = Port C, RIGHT arm = Port D)
+#   +-------------------------------+-----------+--------------------------------------+
+#   | Missions                      | Arm       | Where the value came from            |
+#   +-------------------------------+-----------+--------------------------------------+
+#   | M03 + M02                     | RIGHT (D) | Tuned on SUPER (its one arm), and    |
+#   |                               |           | the main robot's M2_M3.py also used  |
+#   |                               |           | the right arm.                       |
+#   | M01 + M15 front + M06         | LEFT  (C) | Main robot's own file.               |
+#   | M15 back                      | LEFT  (C) | Main robot's own file.               |
+#   | M07 + M11 + M12 ring          | RIGHT (D) | ** NOT SURE **  Daniel's Super code  |
+#   |                               |   ???     | uses Super's one arm. The older main |
+#   |                               |           | robot code used the LEFT arm (C).    |
+#   | M13                           | RIGHT (D) | Main robot's own file.               |
+#   | M08 + M04 + M12 cane          | RIGHT (D) | Main robot's own file.               |
+#   +-------------------------------+-----------+--------------------------------------+
+#   To switch a run to the other arm, change ONE line: the "arm = ..." line at the
+#   top of that run's function below.
 #
 # =============================================================================
 
@@ -42,18 +61,28 @@ from pybricks.robotics import DriveBase
 from pybricks.tools import wait
 
 # =============================================================================
-#  ROBOT PARTS SETUP
+#  ROBOT PARTS SETUP  (MAIN ROBOT)
 # =============================================================================
 hub = PrimeHub()
 hub.system.set_stop_button(Button.BLUETOOTH)  # Bluetooth button = STOP
+hub.display.char("M")                         # "M" = main robot program
+wait(1000)
 
-left_drive = Motor(Port.A, Direction.COUNTERCLOCKWISE)
-right_drive = Motor(Port.B, Direction.CLOCKWISE)
-drive_base = DriveBase(left_drive, right_drive, 43, 114) # main robot settings
-drive_base.use_gyro(True)  # keeps the robot driving straight
+left_drive = Motor(Port.A, Direction.COUNTERCLOCKWISE)   # left wheel
+right_drive = Motor(Port.B, Direction.CLOCKWISE)         # right wheel
+left_attachment = Motor(Port.C, Direction.CLOCKWISE)     # LEFT arm
+right_attachment = Motor(Port.D, Direction.CLOCKWISE)    # RIGHT arm
+drive_base = DriveBase(left_drive, right_drive, 43, 114)  # the setting most missions were built on
+drive_base.use_gyro(True)
+DEFAULTS = drive_base.settings()
 
-left_attachment = Motor(Port.C, Direction.CLOCKWISE)  # left arm
-right_attachment = Motor(Port.D, Direction.CLOCKWISE)  # right arm
+# Most missions were tuned with the 43 mm setting above, so their numbers are used as-is.
+# The M03+M02, M07+M11+M12 and M08+M04+M12 cane runs were tuned with 56 mm settings
+# (M03+M02 on the Super robot), so their distances and speeds are multiplied by 43/56
+# to drive the same real distance on this setting.
+TUNED_43 = 1         # M01+M15 front+M06, M15 back, M13
+TUNED_56 = 43 / 56   # M03+M02, M07+M11+M12, M08+M04+M12 cane
+scale = 1
 
 
 # =============================================================================
@@ -61,320 +90,260 @@ right_attachment = Motor(Port.D, Direction.CLOCKWISE)  # right arm
 # =============================================================================
 
 def stop_everything():
-    """Stop the wheels and both arms."""
     drive_base.stop()
     left_attachment.stop()
     right_attachment.stop()
 
 
 def wait_for_release():
-    """Wait until no buttons are pressed, so one press counts only once."""
     while hub.buttons.pressed():
         wait(10)
 
 
 def happy_ending():
-    """Beep and show a happy face when a run is done."""
     hub.speaker.beep(800, 100)
     hub.display.icon(Icon.HAPPY)
     wait(1000)
 
 
+def straight(mm):
+    drive_base.straight(mm * scale)
+
+
+def turn(deg):
+    drive_base.turn(deg)
+
+
+def reset_drive_settings(sp=150, sa=563, tr=125, ta=565):
+    drive_base.settings(straight_speed=sp * scale, straight_acceleration=sa * scale, turn_rate=tr, turn_acceleration=ta)
+
+
+def set_drive_speed(ds=150):
+    drive_base.settings(straight_speed=ds * scale)
+
+
 # =============================================================================
-#  MISSIONS
+#  MISSIONS  (one function per run)
 # =============================================================================
 
-def m01():  # Drone Survey
-    # Starts: LEFT base.   Ends: out on the bottom row (M15 starts here).
+def m03_m02():  # Flip the Rock, Exploding Seeds
+    # Starts: LEFT base.   Ends: LEFT side.
+    # Tuned on the SUPER robot (63 mm setting, close to Super's real 62.2 mm wheels).
+    # ARM: RIGHT arm (Port D). Super has one arm; the main robot's M2_M3.py used the right arm too.
+    arm = right_attachment
     reset_drive_settings()
+    # --- M03 Flip the Rock ---
+    arm.run_angle(speed=800, rotation_angle=-70)
     set_drive_speed(250)
-    drive_base.straight(700)
-
-
-def m02():  # Exploding Seeds
-    def reset_drive_setting():
-        drive_base.settings(straight_speed=250, straight_acceleration=563, turn_rate=125, turn_acceleration=565)
-
-    def set_drive_speed(ds=250):
-        drive_base.settings(straight_speed=ds)
-
-    # actual mission
-    drive_base = DriveBase(left_drive, right_drive, wheel_diameter=56, axle_track=129)
-    drive_base.use_gyro(True)
-    
-    drive_base.turn (54)
+    straight(355)
     set_drive_speed(450)
-    drive_base.straight(555) 
-    right_attachment.run_angle(speed=800, rotation_angle=-230)
-    drive_base.straight(-26)
-    right_attachment.run_angle(speed=400, rotation_angle=-172)
+    straight(-355)
+    # --- M02 Exploding Seeds ---
+    turn(54)
+    straight(555)
+    arm.run_angle(speed=800, rotation_angle=-230)
+    straight(-26)
+    arm.run_angle(speed=400, rotation_angle=-172)
+    straight(-500)
+
+
+def m1_m15front_m6():  # Drone Survey, Biocentric Architecture (front), Leafcutter Frenzy
+    # Starts: LEFT base.   Ends: right side of the field.
+    # ARM: LEFT arm (Port C), from the main robot's own file.
+    arm = left_attachment
+    reset_drive_settings()
+    # --- M01 Drone Survey ---
+    set_drive_speed(200)    # latest update 12/12/26 13:22, was 250
+    straight(700)
+    # --- M15 Biocentric Architecture (front) ---
+    straight(-180)
+    turn(-90)
+    straight(430)
+    arm.run_angle(speed=400, rotation_angle=420)
+    turn(90)
+    straight(140)
+    straight(-200)
+    arm.run_angle(speed=400, rotation_angle=-385)
+    # --- M06 Leafcutter Frenzy ---
+    turn(-45)
+    straight(220)
+    turn(45)
+    straight(425)
+    turn(-45)
+    straight(300)
+    straight(-100)
+    turn(70)
     set_drive_speed(450)
-    drive_base.straight(-500)
+    straight(300)
+    turn(30)
+    straight(350)
+    set_drive_speed()
+    turn(40)                # was 45; latest update 12/12/26 13:22
+    straight(50)            # latest update 12/12/26 13:22
 
 
-def m03():  # Flip the Rock
-    def reset_drive_setting():
-        drive_base.settings(straight_speed=250, straight_acceleration=563, turn_rate=125, turn_acceleration=565)
-
-    def set_drive_speed(ds=250):
-        drive_base.settings(straight_speed=ds)
-
-    # actual mission
-    drive_base = DriveBase(left_drive, right_drive, wheel_diameter=56, axle_track=129)  # was 63, 125
-    drive_base.use_gyro(True)
-    
-    hub.speaker.beep()
-    right_attachment.run_angle(speed=800, rotation_angle=-70)
+def m15_back():  # Biocentric Architecture, BACK SIDE
+    # Starts: RIGHT base.   Ends: back near base.
+    # ARM: LEFT arm (Port C), from the main robot's own file.
+    arm = left_attachment
+    turn(-47)
+    arm.run_angle(speed=400, rotation_angle=350)
     set_drive_speed(250)
-    drive_base.straight(355)
+    straight(465)
+    turn(-45)
+    straight(90)            # was 70; latest update 12/12/26 13:22
+    arm.run_angle(speed=400, rotation_angle=750)
+    straight(-30)           # was -20; latest update 12/12/26 13:22
+    turn(25)
+    straight(5)
+    arm.run_angle(speed=1600, rotation_angle=-1000)
     set_drive_speed(450)
-    drive_base.straight(-355)
+    straight(-550)
 
 
-def m04():  # Lucky Leaves
-    pass
-
-
-def m05():  # Reaching Roots
-    pass
-
-
-def m06():  # Leafcutter Frenzy (teammates' mission)
-    # Starts: where M15 ends.   Ends: right side of the field.
-    # NEW (Dec 2026): from M1_M15(front)_M6.txt.
+def m07_m11_m12():  # Humongous Fungus, Window to the Past, Forest Elder (ring)
+    # Starts: RIGHT base.
+    # Numbers are from Daniel's super_bot_run_test_6_1.py.
+    # ARM: ** NOT SURE **  Set to the RIGHT arm (Port D) to match Daniel's code.
+    #      Daniel's code was written for Super, which has only one arm. The older
+    #      main robot code did this run with the LEFT arm (Port C).
+    #      If this run uses the LEFT arm on the main robot, change the next line to:
+    #          arm = left_attachment
+    arm = right_attachment
     reset_drive_settings()
-    set_drive_speed(250)
-    drive_base.turn(-45)
-    drive_base.straight(220)
-    drive_base.turn(45)
-    drive_base.straight(425)
-    drive_base.turn(-45)
-    drive_base.straight(400)
-    drive_base.straight(-100)
-    drive_base.turn(70)
-    drive_base.straight(300)
-    drive_base.turn(30)
-    drive_base.straight(350)
-    drive_base.turn(45)
-
-
-def m07():  # Humongous Fungus (teammates' mission)
-    # Starts: RIGHT base.   Ends: 300 mm out from base (M11 starts here).
-    # NEW (Dec 2026): from M7_M11.txt.
-    reset_drive_settings()
-    set_drive_speed(250)
-    left_attachment.run_angle(400, 360)
-    drive_base.straight(575)
-    left_attachment.run_angle(400, -150)
-    drive_base.straight(-75)
-    drive_base.straight(75)
-    drive_base.straight(-275)
-
-def m07_m11_m12():
-    drive_base = DriveBase(left_drive, right_drive, wheel_diameter=56, axle_track=129)
-    drive_base.use_gyro(True)
-    
-    def reset_drive_settings():
-        drive_base.settings(straight_speed=150, straight_acceleration=563, turn_rate=125, turn_acceleration=565)
-    def set_drive_speed(ds=150):
-        drive_base.settings(straight_speed=ds)
-        
-    reset_drive_settings()
-
-    # actual missions
-    left_attachment.run_angle(speed=800, rotation_angle=370)
+    # --- M07 Humongous Fungus ---
+    arm.run_angle(speed=800, rotation_angle=370)
     set_drive_speed(400)
-    drive_base.straight(750)
-    left_attachment.run_angle(speed=400, rotation_angle=-150)
-    drive_base.straight(-60)
-    drive_base.straight(65)
-    left_attachment.run_angle(speed=800, rotation_angle=150)
-    drive_base.straight(-357)
-    left_attachment.run_angle(speed=400, rotation_angle=360)
-    drive_base.turn(-50)
-    drive_base.straight(100)
-    left_attachment.run_angle(speed=400, rotation_angle=-200)
+    straight(750)
+    arm.run_angle(speed=400, rotation_angle=-150)
+    straight(-60)
+    straight(65)
+    arm.run_angle(speed=800, rotation_angle=150)
+    straight(-357)
+    # --- M11 Window to the Past ---
+    arm.run_angle(speed=400, rotation_angle=360)
+    turn(-50)
+    straight(100)
+    arm.run_angle(speed=400, rotation_angle=-200)
+    # --- M12 Forest Elder (ring) ---
     set_drive_speed(450)
-    drive_base.straight(-160)
-    drive_base.turn(86)
-    left_attachment.run_angle(speed=400, rotation_angle=-100)
-    drive_base.straight(160)
-    drive_base.turn(50)
-    drive_base.straight(-130)
-    left_attachment.run_angle(speed=400, rotation_angle=-300)
-    drive_base.straight(-30)
-    drive_base.turn(70)
+    straight(-160)
+    turn(86)
+    arm.run_angle(speed=400, rotation_angle=-100)
+    straight(160)
+    turn(50)
+    straight(-130)
+    arm.run_angle(speed=400, rotation_angle=-300)
+    straight(-30)
+    # --- return home ---
+    turn(70)
     set_drive_speed(550)
-    drive_base.straight(350)
-
-
-def m08_m04_m12cane():
-    drive_base = DriveBase(left_drive, right_drive, wheel_diameter=56, axle_track=129)
-    drive_base.use_gyro(True)
-    
-    def reset_drive_setting():
-        drive_base.settings(straight_speed=200, straight_acceleration=563, turn_rate=125, turn_acceleration=565)
-
-    def set_drive_speed(ds=250):
-        drive_base.settings(straight_speed=ds)
-
-    set_drive_speed(400)
-    drive_base.straight(750)
-    drive_base.turn (90) 
-    set_drive_speed(300)
-    drive_base.straight(150)
-    right_attachment.run_angle(speed=2000, rotation_angle=100)
-    right_attachment.run_angle(speed=1000, rotation_angle=-90)
-    set_drive_speed(300)
-    drive_base.straight(-70)
-    drive_base.turn (180) 
-    set_drive_speed(500)
-    drive_base.straight(970)
-    drive_base.turn (-25) 
-    drive_base.straight(160)
-    drive_base.turn (112) 
-    right_attachment.run_angle(speed=1000, rotation_angle=55)
-    drive_base.straight(80)
-    right_attachment.run_angle(speed=2000, rotation_angle=120)
-    drive_base.straight(-20)
-    right_attachment.run_angle(speed=2000, rotation_angle=-110)
-    drive_base.straight(-140)
-    drive_base.turn (-90) 
-    drive_base.straight(350)
-    drive_base.turn (66)
-    set_drive_speed(200) 
-    drive_base.straight(235)
-    right_attachment.run_angle(speed=2000, rotation_angle=100)
-    drive_base.straight(-100)
-    drive_base.turn (30)
-    set_drive_speed(500)
-    drive_base.straight(-660)
-
-def m09():  # Research Platform
-    pass
-
-
-def m10():  # Fragile Microhabitats
-    pass
-
-
-def m11():  # Window to the Past (teammates' mission)
-    # Starts: where M07 ends.   Ends: near the RIGHT base.
-    # NEW (Dec 2026): from M7_M11.txt.
-    left_attachment.run_angle(400, 490)
-    drive_base.turn(-45)
-    drive_base.straight(100)
-    left_attachment.run_angle(400, -200)
-    drive_base.straight(-300)
-    left_attachment.run_angle(400, -360)
-    drive_base.turn(45)
-    drive_base.straight(-150)
-
-
-def m12_front():  # Forest Elder, RING version (teammates' mission)
-    # NEW (Dec 2026): from M12_Ring.txt.
-    # Starts: RIGHT base.   Ends: on the field.
-    drive_base.straight(275)
-    drive_base.turn(25)
-    left_attachment.run_angle(400, 440)
-    drive_base.straight(85)
-    drive_base.turn(55)
-    drive_base.straight(-150)
-    left_attachment.run_angle(200, -400)
-    drive_base.turn(45)
-    drive_base.straight(250)
-    drive_base.turn(50)
-    drive_base.straight(90)
+    straight(350)
 
 
 def m13():  # Keystone Species
     # Starts: RIGHT base.   Ends: RIGHT base.
-    drive_base.straight(580)  # drive up the right side
-    drive_base.turn(40)  # turn RIGHT toward the platform
-    drive_base.straight(70)  # drive in to the platform
-    right_attachment.run_angle(400, 100)  # drop the keystone species
-    drive_base.straight(-70)  # back away, leaving it there
-    drive_base.turn(140)  # turn around to face home
-    drive_base.straight(580)  # drive forward back into base
+    # ARM: RIGHT arm (Port D), from the main robot's own file.
+    arm = right_attachment
+    straight(580)
+    turn(40)
+    straight(70)
+    arm.run_angle(speed=400, rotation_angle=100)   # drop the keystone species
+    straight(-70)
+    turn(140)
+    straight(580)
 
 
-def m14():  # Seeds of Renewal
-    pass
-
-
-def m15_front():  # Biocentric Architecture (teammates' mission)
-    # Starts: where M01 ends.   Ends: near the building (M06 starts here).
-    # NEW (Dec 2026): from M1_M15(front)_M6.txt.
+def m08_m04_m12cane():  # Tangled, Lucky Leaves, Forest Elder (cane)
+    # Starts: RIGHT base.
+    # Numbers are from Daniel's super_bot_run_test_6_1.py (his clean-up of the main robot's file).
+    # ARM: RIGHT arm (Port D), from the main robot's own file.
+    arm = right_attachment
     reset_drive_settings()
-    set_drive_speed(250)
-    drive_base.straight(-180)
-    drive_base.turn(-90)
-    drive_base.straight(430)
-    left_attachment.run_angle(400, 420)
-    drive_base.turn(90)
-    drive_base.straight(140)
-    drive_base.straight(-200)
-    left_attachment.run_angle(400, -385)
-
-
-def m15_back():  # Biocentric Architecture, BACK SIDE (teammates')
-    # NEW (Dec 2026): from "M15_backside 2.txt".
-    # Starts: the RIGHT base.   Ends: back near base.
-
-drive_base.turn(-47)
-left_attachment.run_angle(speed=400, rotation_angle=350)
-set_drive_speed(250)
-drive_base.straight(465)
-drive_base.turn(-45)
-drive_base.straight(70)
-left_attachment.run_angle(speed=400, rotation_angle=750)
-drive_base.straight(-20)
-drive_base.turn(25)
-drive_base.straight(5)
-left_attachment.run_angle(speed=1600, rotation_angle=-1000)
-set_drive_speed(450)
-drive_base.straight(-550)
+    # --- M08 Tangled ---
+    set_drive_speed(400)
+    straight(750)
+    turn(90)
+    set_drive_speed(300)
+    straight(150)
+    arm.run_angle(speed=2000, rotation_angle=100)
+    arm.run_angle(speed=1000, rotation_angle=-90)
+    # --- M04 Lucky Leaves ---
+    straight(-70)
+    turn(180)
+    set_drive_speed(500)
+    straight(959.4)
+    turn(-25)
+    straight(158.5)
+    turn(112)
+    arm.run_angle(speed=1000, rotation_angle=55)
+    straight(80)
+    arm.run_angle(speed=2000, rotation_angle=120)
+    straight(-20)
+    arm.run_angle(speed=2000, rotation_angle=-110)
+    straight(-140)
+    # --- M12 Forest Elder (cane) ---
+    turn(-90)
+    straight(350)
+    turn(66)
+    set_drive_speed(200)
+    straight(235)
+    arm.run_angle(speed=2000, rotation_angle=100)
+    straight(-100)
+    # --- return home ---
+    turn(30)
+    set_drive_speed(500)
+    straight(-660)
 
 
 # =============================================================================
 #  RUNS - these can be changed around as needed
 # =============================================================================
 
-def run_1():
-    m03()
-    m02()
+def run_1():  # M03 Flip the Rock, M02 Exploding Seeds
+    m03_m02()
 
-def run_2():
-    m01()
-    m15_front()
-    m06()
 
-def run_3():
+def run_2():  # M01 Drone Survey, M15 Biocentric (front), M06 Leafcutter
+    m1_m15front_m6()
+
+
+def run_3():  # M15 Biocentric Architecture (back side)
     m15_back()
 
-def run_4():
-    m07_m11_m12()
-    #m07()
-    #m11()
 
-def run_5():
+def run_4():  # M07 Fungus, M11 Window, M12 Forest Elder (ring)
+    m07_m11_m12()
+
+
+def run_5():  # M13 Keystone Species
     m13()
 
-def run_6():
+
+def run_6():  # M08 Tangled, M04 Lucky Leaves, M12 Forest Elder (cane)
     m08_m04_m12cane()
 
 
-RUNS = [run_1, run_2, run_3, run_4, run_5, run_6]
+RUNS = [
+    (run_1, TUNED_56),  # M03 + M02
+    (run_2, TUNED_43),  # M01 + M15 front + M06
+    (run_3, TUNED_43),  # M15 back
+    (run_4, TUNED_56),  # M07 + M11 + M12 ring
+    (run_5, TUNED_43),  # M13
+    (run_6, TUNED_56),  # M08 + M04 + M12 cane
+]
 
 
 # =============================================================================
 #  THE MENU
 # =============================================================================
 
-def start_run(run):
-    """Get ready, do the run, then clean up."""
-    drive_base.reset()  # start measuring from here
-    hub.imu.reset_heading(0)  # the way the robot faces now = straight ahead
+def start_run(number):
+    global scale
+    run, scale = RUNS[number]
+    drive_base.settings(*DEFAULTS)
+    drive_base.reset()
+    hub.imu.reset_heading(0)
     run()
     stop_everything()
     happy_ending()
@@ -382,7 +351,7 @@ def start_run(run):
 
 def main():
     current = 0
-    hub.speaker.beep(600, 100)  # "I'm ready" beep
+    hub.speaker.beep(600, 100)
     wait_for_release()
 
     while True:
@@ -395,15 +364,16 @@ def main():
             wait(10)
         wait_for_release()
 
-        if Button.RIGHT in pressed:  # next run
+        if Button.RIGHT in pressed:
             current = (current + 1) % len(RUNS)
             hub.speaker.beep(600, 60)
-        elif Button.LEFT in pressed:  # previous run
+        elif Button.LEFT in pressed:
             current = (current - 1) % len(RUNS)
             hub.speaker.beep(500, 60)
         elif Button.CENTER in pressed:  # GO!
             hub.speaker.beep(800, 100)
-            start_run(RUNS[current])
+            wait(300)
+            start_run(current)
             current = (current + 1) % len(RUNS)
 
 
