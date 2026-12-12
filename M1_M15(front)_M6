@@ -41,7 +41,7 @@ def tester():
 
 def main():
     reset_drive_settings()
-    set_drive_speed(250)
+    set_drive_speed(200)
     drive_base.straight(700)
     drive_base.straight(-180)
     drive_base.turn(-90)
@@ -64,6 +64,7 @@ def main():
     drive_base.turn(30)
     drive_base.straight(350)
     set_drive_speed()
-    drive_base.turn(45)
+    drive_base.turn(40)
+    drive_base.straight(50)
 
 main()
