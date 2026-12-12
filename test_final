@@ -134,7 +134,7 @@ def m1_m15front_m6():  # Drone Survey, Biocentric Architecture (front), Leafcutt
     # Starts: LEFT base.   Ends: right side of the field.
     reset_drive_settings()
     set_drive_speed(200)
-    straight(700)
+    straight(600)
     straight(-180)
     turn(-90)
     straight(430)
@@ -155,7 +155,7 @@ def m1_m15front_m6():  # Drone Survey, Biocentric Architecture (front), Leafcutt
     straight(300)
     turn(30)
     straight(350)
-    set_drive_speed()
+    set_drive_speed(450)
     turn(40)
     straight(50)
 
@@ -262,6 +262,7 @@ def m13():  # Keystone Species
     right_attachment.run_angle(speed=400, rotation_angle=100)
     straight(-70)
     turn(140)
+    set_drive_speed(450)
     straight(580)
 
 
@@ -274,7 +275,7 @@ def m15_back():  # Biocentric Architecture, BACK SIDE (teammates')
     turn(-45)
     straight(90)            # was 70; latest update 12/12/26 13:22
     left_attachment.run_angle(speed=400, rotation_angle=750)
-    straight(-30)           # was -20; latest update 12/12/26 13:22
+    straight(-35)           # was -20; latest update 12/12/26 13:22
     turn(25)
     straight(5)
     left_attachment.run_angle(speed=1600, rotation_angle=-1000)
