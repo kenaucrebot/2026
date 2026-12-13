@@ -1,8 +1,9 @@
+
 # =============================================================================
 #   BIOGLOW ROBOT PROGRAM  --  FIRST LEGO League
 #
 #   HOW TO DRIVE THE ROBOT
-#     1. Press the middle button to start the program (beep, then the number 1).
+#     1. Press the middle button to start the program (beep, then the run number).
 #     2. Press LEFT or RIGHT to pick the run number.
 #     3. Put the robot in its starting spot (see the list below).
 #     4. Press the MIDDLE button. The robot goes!
@@ -37,7 +38,7 @@
 
 from pybricks.hubs import PrimeHub
 from pybricks.pupdevices import Motor
-from pybricks.parameters import Button, Direction, Port, Icon
+from pybricks.parameters import Button, Direction, Port, Icon, Stop
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
 from umath import tan, pi
@@ -49,8 +50,6 @@ ROBOT = "MAIN"
 
 hub = PrimeHub()
 hub.system.set_stop_button(Button.BLUETOOTH)       # Bluetooth button = STOP
-hub.display.char("M" if ROBOT == "MAIN" else "S")  # shows which robot this file is for
-wait(1000)
 
 
 if ROBOT == "MAIN":
@@ -98,6 +97,14 @@ def happy_ending():
     hub.speaker.beep(800, 100)
     hub.display.icon(Icon.HAPPY)
     wait(1000)
+
+
+def gyro_reset():
+    while not hub.imu.ready():
+        wait(10)
+    wait(300)
+    hub.imu.reset_heading(0)
+    drive_base.reset()
 
 
 def straight(mm): # from `super_bot_run_test_6_1.py`
@@ -160,20 +167,18 @@ def m1_m15front_m6():  # Drone Survey, Biocentric Architecture (front), Leafcutt
     straight(50)
 
 def m02():  # Exploding Seeds
-    turn (54)
-    #set_drive_speed(450)
+    turn(54)
     straight(555)
-    right_attachment.run_angle(speed=800, rotation_angle=-230)
+    right_attachment.run_angle(800, -230)
     straight(-26)
-    right_attachment.run_angle(speed=400, rotation_angle=-172)
-    #set_drive_speed(450)
+    right_attachment.run_angle(400, -172)
     straight(-500)
 
 
 def m03():  # Flip the Rock
-    reset_drive_settings()
-    fork_start()
-    right_attachment.run_angle(speed=800, rotation_angle=-70)
+    right_attachment.run_until_stalled(200, then=Stop.HOLD, duty_limit=30)
+    gyro_reset()
+    right_attachment.run_angle(800, -70)
     set_drive_speed(250)
     straight(355)
     set_drive_speed(450)
@@ -207,51 +212,42 @@ def m07_m11_m12():
     drive_base.straight(350)
 
 
+def sq(h):
+    drive_base.turn(h - hub.imu.heading())
+    drive_base.turn(h - hub.imu.heading())
+
+
 def m08_m04_m12cane():
-    reset_drive_settings()
     fork_start()
     set_drive_speed(400)
-    #straight(760)
-    straight(750)           # from `super_bot_run_test_6_1.py`
-    turn (90)
+    straight(750)
+    turn(90)
     set_drive_speed(300)
     straight(150)
-    right_attachment.run_angle(speed=2000, rotation_angle=100)
-    right_attachment.run_angle(speed=1000, rotation_angle=-90)
-    #set_drive_speed(300)
-    #straight(-80)
-    straight(-70)           # from `super_bot_run_test_6_1.py`
-    #turn(90)
-    turn(180)               # from `super_bot_run_test_6_1.py`
-    #straight (30)
-    #turn(90)
+    right_attachment.run_angle(2000, 100)
+    right_attachment.run_angle(1000, -90)
+    straight(-70)
+    turn(90)
+    straight(20)
+    sq(270)
     set_drive_speed(500)
-    #straight(960)
-    straight(959.4)         # from `super_bot_run_test_6_1.py`
-    #turn(-20)
-    turn(-25)               # from `super_bot_run_test_6_1.py`
-    #straight(140)
-    straight(158.5)         # from `super_bot_run_test_6_1.py`
-    #turn(106)
-    turn(112)               # from `super_bot_run_test_6_1.py`
-    right_attachment.run_angle(speed=1000, rotation_angle=55)
-    straight(80)
-    right_attachment.run_angle(speed=2000, rotation_angle=120)
+    straight(952.3)
+    turn(-25)
+    straight(147.5)
+    sq(356)
+    right_attachment.run_angle(1000, 55)
+    straight(67)
+    right_attachment.run_angle(2000, 120)
     straight(-20)
-    right_attachment.run_angle(speed=2000, rotation_angle=-110)
-    straight(-140)
-    turn (-90)
-    #straight(340)
-    straight(350)           # from `super_bot_run_test_6_1.py`
-    turn (66)
-    set_drive_speed(200) 
-    straight(235)
-    right_attachment.run_angle(speed=2000, rotation_angle=100)
-    straight(-100)
-    #turn(40)
-    turn(30)                # from `super_bot_run_test_6_1.py`
-    set_drive_speed(500)
-    straight(-660)
+    right_attachment.run_angle(2000, -95)
+    straight(-130)
+    sq(270)
+    straight(411.8)
+    sq(332)
+    set_drive_speed(200)
+    straight(221.6)
+    right_attachment.run_angle(2000, 125)
+    straight(-200)
 
 
 def m13():  # Keystone Species
@@ -322,15 +318,16 @@ def start_run(number):
     global scale                    # from `super_bot_run_test_6_1.py`
     run, scale = RUNS[number]       # from `super_bot_run_test_6_1.py`
     drive_base.settings(*DEFAULTS)  # from `super_bot_run_test_6_1.py`
-    drive_base.reset()              # from `super_bot_run_test_6_1.py`
-    hub.imu.reset_heading(0)
+    hub.system.storage(0, write=bytes([number]))
+    gyro_reset()
     run()
+    hub.system.storage(0, write=bytes([(number + 1) % len(RUNS)]))
     stop_everything()
     happy_ending()
 
 
 def main():
-    current = 0
+    current = hub.system.storage(0, read=1)[0] % len(RUNS)
     hub.speaker.beep(600, 100)
     wait_for_release()
 
